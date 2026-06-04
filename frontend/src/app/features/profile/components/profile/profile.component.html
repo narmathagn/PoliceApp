@@ -1,0 +1,115 @@
+<div class="profile-container">
+  <div class="page-header">
+    <h1 class="page-title">My Profile</h1>
+    <p class="page-subtitle">Manage your admin account details and security settings</p>
+  </div>
+
+  <div class="profile-grid">
+    <!-- Admin Info Card -->
+    <mat-card class="info-card">
+      <mat-card-content>
+        <div class="avatar-section">
+          <div class="avatar-circle">
+            <mat-icon class="avatar-icon">account_circle</mat-icon>
+          </div>
+          <div class="admin-details" *ngIf="admin">
+            <h2 class="admin-name">{{ admin.name }}</h2>
+            <p class="admin-email">{{ admin.email }}</p>
+            <span class="role-badge">Administrator</span>
+          </div>
+          <div class="admin-details" *ngIf="!admin && !isLoadingProfile">
+            <h2 class="admin-name">Admin User</h2>
+          </div>
+          <mat-spinner *ngIf="isLoadingProfile" diameter="32"></mat-spinner>
+        </div>
+
+        <mat-divider class="divider"></mat-divider>
+
+        <div class="info-items" *ngIf="admin">
+          <div class="info-row">
+            <mat-icon class="info-icon">badge</mat-icon>
+            <div>
+              <span class="info-label">Full Name</span>
+              <span class="info-value">{{ admin.name }}</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <mat-icon class="info-icon">email</mat-icon>
+            <div>
+              <span class="info-label">Email Address</span>
+              <span class="info-value">{{ admin.email }}</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <mat-icon class="info-icon">admin_panel_settings</mat-icon>
+            <div>
+              <span class="info-label">Role</span>
+              <span class="info-value">Super Administrator</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <mat-icon class="info-icon">security</mat-icon>
+            <div>
+              <span class="info-label">Access Level</span>
+              <span class="info-value">Full Access</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Change Password Card -->
+    <mat-card class="password-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>lock_reset</mat-icon>
+          Change Password
+        </mat-card-title>
+        <mat-card-subtitle>Keep your account secure by using a strong password</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form [formGroup]="changePasswordForm" (ngSubmit)="onChangePassword()" class="password-form">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Current Password</mat-label>
+            <mat-icon matPrefix>lock</mat-icon>
+            <input matInput [type]="hideOld ? 'password' : 'text'" formControlName="oldPassword" required>
+            <button mat-icon-button matSuffix type="button" (click)="hideOld = !hideOld">
+              <mat-icon>{{ hideOld ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            <mat-error *ngIf="changePasswordForm.get('oldPassword')?.hasError('required')">Current password is required</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>New Password</mat-label>
+            <mat-icon matPrefix>lock_open</mat-icon>
+            <input matInput [type]="hideNew ? 'password' : 'text'" formControlName="newPassword" required>
+            <button mat-icon-button matSuffix type="button" (click)="hideNew = !hideNew">
+              <mat-icon>{{ hideNew ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            <mat-error *ngIf="changePasswordForm.get('newPassword')?.hasError('required')">New password is required</mat-error>
+            <mat-error *ngIf="changePasswordForm.get('newPassword')?.hasError('minlength')">Minimum 6 characters required</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Confirm New Password</mat-label>
+            <mat-icon matPrefix>lock_outline</mat-icon>
+            <input matInput [type]="hideConfirm ? 'password' : 'text'" formControlName="confirmPassword" required>
+            <button mat-icon-button matSuffix type="button" (click)="hideConfirm = !hideConfirm">
+              <mat-icon>{{ hideConfirm ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            <mat-error *ngIf="changePasswordForm.get('confirmPassword')?.hasError('required')">Please confirm your password</mat-error>
+            <mat-error *ngIf="changePasswordForm.hasError('mismatch') && changePasswordForm.get('confirmPassword')?.touched">Passwords do not match</mat-error>
+          </mat-form-field>
+
+          <button mat-raised-button color="primary" type="submit"
+                  class="submit-btn"
+                  [disabled]="changePasswordForm.invalid || isLoading">
+            <mat-spinner diameter="20" *ngIf="isLoading"></mat-spinner>
+            <span *ngIf="!isLoading">Update Password</span>
+          </button>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

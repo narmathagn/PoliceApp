@@ -1,0 +1,36 @@
+.dialog-title {
+  font-weight: 600;
+  color: #0b3c5d;
+}
+
+.dialog-content {
+  padding-top: 8px;
+  max-height: 75vh;
+  
+  .full-width {
+    width: 100%;
+    margin-bottom: 4px;
+  }
+}
+
+.dialog-actions {
+  padding-top: 16px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  
+  .half-width {
+    flex: 1;
+    margin-bottom: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

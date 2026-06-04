@@ -1,0 +1,91 @@
+<div class="search-container">
+  <div class="search-header">
+    <h1 class="page-title">Global Search</h1>
+    <p class="page-subtitle">Search across all districts and police stations</p>
+  </div>
+
+  <!-- Search Input -->
+  <mat-card class="search-input-card">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search Districts &amp; Stations</mat-label>
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput [value]="query" (input)="onInput($event)"
+             placeholder="Type to search..." autocomplete="off" id="global-search-input">
+      <mat-spinner matSuffix diameter="20" *ngIf="isLoading"></mat-spinner>
+    </mat-form-field>
+  </mat-card>
+
+  <!-- Results Summary -->
+  <div class="results-summary" *ngIf="searched && !isLoading">
+    <span *ngIf="totalResults > 0">Found <strong>{{ totalResults }}</strong> result(s) for "<strong>{{ query }}</strong>"</span>
+    <span *ngIf="totalResults === 0">No results found for "<strong>{{ query }}</strong>"</span>
+  </div>
+
+  <!-- District Results -->
+  <mat-card class="results-card" *ngIf="districts.length > 0">
+    <mat-card-header>
+      <mat-card-title><mat-icon>map</mat-icon> Districts ({{ districts.length }})</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <table mat-table [dataSource]="districts" class="results-table">
+        <ng-container matColumnDef="districtName">
+          <th mat-header-cell *matHeaderCellDef>District Name</th>
+          <td mat-cell *matCellDef="let row">
+            <a routerLink="/districts" class="result-link">{{ row.districtName }}</a>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="createdAt">
+          <th mat-header-cell *matHeaderCellDef>Created</th>
+          <td mat-cell *matCellDef="let row">{{ row.createdAt | date:'mediumDate' }}</td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="districtColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: districtColumns;" class="result-row"></tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Station Results -->
+  <mat-card class="results-card" *ngIf="stations.length > 0">
+    <mat-card-header>
+      <mat-card-title><mat-icon>local_police</mat-icon> Stations ({{ stations.length }})</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <table mat-table [dataSource]="stations" class="results-table">
+        <ng-container matColumnDef="district">
+          <th mat-header-cell *matHeaderCellDef>District</th>
+          <td mat-cell *matCellDef="let row">{{ getDistrictName(row.districtId) }}</td>
+        </ng-container>
+        <ng-container matColumnDef="stationName">
+          <th mat-header-cell *matHeaderCellDef>Station Name</th>
+          <td mat-cell *matCellDef="let row">
+            <a routerLink="/stations" class="result-link">{{ row.stationName }}</a>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="address">
+          <th mat-header-cell *matHeaderCellDef>Address</th>
+          <td mat-cell *matCellDef="let row">{{ row.address }}</td>
+        </ng-container>
+        <ng-container matColumnDef="primaryOfficer">
+          <th mat-header-cell *matHeaderCellDef>Primary Officer</th>
+          <td mat-cell *matCellDef="let row">{{ row.primaryOfficerName }}</td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="stationColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: stationColumns;" class="result-row"></tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Empty State -->
+  <app-empty-state *ngIf="searched && !isLoading && totalResults === 0"
+                   icon="search_off"
+                   title="No Results Found"
+                   description="Try searching with different keywords.">
+  </app-empty-state>
+
+  <!-- Prompt State -->
+  <app-empty-state *ngIf="!searched && !isLoading"
+                   icon="manage_search"
+                   title="Start Searching"
+                   description="Enter keywords to search across all districts and stations.">
+  </app-empty-state>
+</div>

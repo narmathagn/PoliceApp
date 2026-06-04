@@ -1,0 +1,92 @@
+<div class="sos-container">
+  <app-loading-overlay *ngIf="isLoading" message="Loading SOS requests..."></app-loading-overlay>
+
+  <div class="page-header-actions">
+    <div class="header-details">
+      <h1 class="page-title">
+        <mat-icon class="title-icon">emergency</mat-icon>
+        SOS Requests
+      </h1>
+      <p class="page-subtitle">Emergency alerts submitted from the mobile app</p>
+    </div>
+    <div class="badge-count" *ngIf="dataSource.data.length > 0">
+      <mat-icon>notifications_active</mat-icon>
+      {{ dataSource.data.length }} total alerts
+    </div>
+  </div>
+
+  <mat-card class="content-card">
+    <div class="filter-header">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search SOS Requests</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput (keyup)="applyFilter($event)" placeholder="Search by name, phone, message...">
+      </mat-form-field>
+    </div>
+
+    <div class="table-container">
+      <table mat-table [dataSource]="dataSource" matSort class="full-width-table" *ngIf="dataSource.data.length > 0">
+
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+          <td mat-cell *matCellDef="let row" class="bold-text">{{ row.name }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="phone">
+          <th mat-header-cell *matHeaderCellDef>Phone</th>
+          <td mat-cell *matCellDef="let row">{{ row.phone }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="message">
+          <th mat-header-cell *matHeaderCellDef>Message</th>
+          <td mat-cell *matCellDef="let row" class="message-cell">{{ row.message }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="latitude">
+          <th mat-header-cell *matHeaderCellDef>Latitude</th>
+          <td mat-cell *matCellDef="let row" class="coord-cell">{{ row.latitude }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="longitude">
+          <th mat-header-cell *matHeaderCellDef>Longitude</th>
+          <td mat-cell *matCellDef="let row" class="coord-cell">{{ row.longitude }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="createdAt">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Reported</th>
+          <td mat-cell *matCellDef="let row">{{ row.createdAt | date:'medium' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+          <td mat-cell *matCellDef="let row">
+            <span class="status-badge" [ngClass]="getStatusClass(row.status)">{{ row.status }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef class="actions-header">Actions</th>
+          <td mat-cell *matCellDef="let row" class="actions-cell">
+            <button mat-icon-button color="primary" matTooltip="View Details" (click)="openDetails(row)">
+              <mat-icon>visibility</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="table-row"></tr>
+      </table>
+
+      <app-empty-state *ngIf="!isLoading && dataSource.data.length === 0"
+                       icon="verified"
+                       title="No SOS Requests"
+                       description="All systems are normal. No emergency alerts have been submitted.">
+      </app-empty-state>
+
+      <mat-paginator [pageSizeOptions]="[10, 25, 50]"
+                     showFirstLastButtons
+                     [class.hidden]="dataSource.data.length === 0">
+      </mat-paginator>
+    </div>
+  </mat-card>
+</div>

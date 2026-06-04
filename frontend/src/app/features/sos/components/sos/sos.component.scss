@@ -1,0 +1,53 @@
+.sos-container { position: relative; min-height: calc(100vh - 120px); }
+
+.page-header-actions {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;
+  .page-title {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 24px; font-weight: 700; color: #0b3c5d; margin: 0 0 4px;
+    .title-icon { color: #ef4444; }
+  }
+  .page-subtitle { font-size: 14px; color: #64748b; margin: 0; }
+  .badge-count {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(239,68,68,0.1); color: #b91c1c;
+    padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: 600;
+    mat-icon { font-size: 18px; width: 18px; height: 18px; }
+  }
+}
+
+.content-card {
+  border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.05) !important;
+  border: 1px solid #e2e8f0; overflow: hidden;
+}
+
+.filter-header { padding: 16px 24px 0;
+  .search-field { width: 100%; max-width: 400px; }
+}
+
+.table-container { overflow-x: auto; }
+
+.full-width-table {
+  width: 100%;
+  th.mat-mdc-header-cell {
+    background: #f8fafc; color: #475569; font-size: 12px; font-weight: 600;
+    text-transform: uppercase; padding: 14px 16px; border-bottom: 1px solid #e2e8f0;
+  }
+  td.mat-mdc-cell { padding: 14px 16px; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #334155; }
+  .bold-text { font-weight: 600; color: #0b3c5d; }
+  .message-cell { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .coord-cell { font-family: monospace; font-size: 13px; color: #64748b; }
+  .actions-header { text-align: right; }
+  .actions-cell { text-align: right; }
+  .table-row:hover { background: #f8fafc; }
+}
+
+.status-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 12px;
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+  &.pending { background: rgba(217,119,6,0.12); color: #d97706; }
+  &.in-progress { background: rgba(59,130,246,0.12); color: #3b82f6; }
+  &.resolved { background: rgba(16,185,129,0.12); color: #10b981; }
+}
+
+.hidden { display: none !important; }

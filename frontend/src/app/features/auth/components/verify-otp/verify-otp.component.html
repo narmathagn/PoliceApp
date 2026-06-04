@@ -1,0 +1,36 @@
+<div class="auth-wrapper">
+  <div class="auth-card-container">
+    <mat-card class="auth-card">
+      <div class="auth-header">
+        <mat-icon class="auth-logo">verified_user</mat-icon>
+        <h2 class="auth-title">Verify OTP</h2>
+        <p class="auth-subtitle">We sent a 6-digit verification code to <strong>{{ email }}</strong></p>
+      </div>
+
+      <mat-card-content class="auth-content">
+        <form [formGroup]="otpForm" (ngSubmit)="onSubmit()">
+          <!-- OTP Input -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Verification Code (OTP)</mat-label>
+            <mat-icon matPrefix>lock_open</mat-icon>
+            <input matInput type="text" formControlName="otp" placeholder="123456" maxlength="6" required autocomplete="one-time-code">
+            <mat-error *ngIf="otpForm.get('otp')?.hasError('required')">OTP is required</mat-error>
+            <mat-error *ngIf="otpForm.get('otp')?.hasError('pattern')">OTP must be a 6-digit number</mat-error>
+          </mat-form-field>
+
+          <button mat-raised-button color="primary" class="full-width submit-btn" type="submit" [disabled]="otpForm.invalid || isLoading">
+            <mat-spinner diameter="20" *ngIf="isLoading" class="btn-spinner"></mat-spinner>
+            <span *ngIf="!isLoading">Verify OTP</span>
+          </button>
+
+          <div class="auth-footer-actions">
+            <a routerLink="/auth/forgot-password" class="back-link">
+              <mat-icon>arrow_back</mat-icon>
+              <span>Request new OTP</span>
+            </a>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,141 @@
+<div class="dashboard-container">
+  <app-loading-overlay *ngIf="isLoading" message="Loading dashboard statistics..."></app-loading-overlay>
+
+  <div class="dashboard-header">
+    <h1 class="page-title">Dashboard Overview</h1>
+    <p class="page-subtitle">Police Station Management System Summary</p>
+  </div>
+
+  <!-- Stat Cards Grid -->
+  <div class="stat-cards-grid">
+    <mat-card class="stat-card districts-card">
+      <div class="card-icon-container">
+        <mat-icon class="card-icon">map</mat-icon>
+      </div>
+      <div class="card-details">
+        <h3 class="card-title">Total Districts</h3>
+        <p class="card-value">{{ totalDistricts }}</p>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card stations-card">
+      <div class="card-icon-container">
+        <mat-icon class="card-icon">local_police</mat-icon>
+      </div>
+      <div class="card-details">
+        <h3 class="card-title">Total Stations</h3>
+        <p class="card-value">{{ totalStations }}</p>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card sos-card" [class.has-active-sos]="totalSos > 0">
+      <div class="card-icon-container">
+        <mat-icon class="card-icon">emergency</mat-icon>
+      </div>
+      <div class="card-details">
+        <h3 class="card-title">SOS Alerts</h3>
+        <p class="card-value">{{ totalSos }}</p>
+      </div>
+    </mat-card>
+  </div>
+
+  <!-- Main Tables Section -->
+  <div class="tables-grid" *ngIf="!isLoading">
+    <!-- Latest SOS Requests Table -->
+    <mat-card class="table-card">
+      <mat-card-header class="table-card-header">
+        <mat-card-title>Latest SOS Requests</mat-card-title>
+        <button mat-button color="primary" routerLink="/sos" class="view-all-btn">View All</button>
+      </mat-card-header>
+      
+      <mat-card-content class="table-card-content">
+        <table mat-table [dataSource]="latestSos" class="dashboard-table" *ngIf="latestSos.length > 0">
+          
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Name</th>
+            <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="phone">
+            <th mat-header-cell *matHeaderCellDef>Phone</th>
+            <td mat-cell *matCellDef="let element">{{ element.phone }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="message">
+            <th mat-header-cell *matHeaderCellDef>Message</th>
+            <td mat-cell *matCellDef="let element" class="truncate-cell">{{ element.message }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="createdAt">
+            <th mat-header-cell *matHeaderCellDef>Time</th>
+            <td mat-cell *matCellDef="let element">{{ element.createdAt | date:'shortTime' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let element">
+              <span class="status-badge" [ngClass]="element.status?.toLowerCase().replace(' ', '-')">
+                {{ element.status }}
+              </span>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="sosColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: sosColumns;"></tr>
+        </table>
+        
+        <app-empty-state *ngIf="latestSos.length === 0" 
+                         icon="verified" 
+                         title="No Active SOS Requests" 
+                         description="All peace-time protocols are currently normal.">
+        </app-empty-state>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Latest Stations Table -->
+    <mat-card class="table-card">
+      <mat-card-header class="table-card-header">
+        <mat-card-title>Recently Added Stations</mat-card-title>
+        <button mat-button color="primary" routerLink="/stations" class="view-all-btn">View All</button>
+      </mat-card-header>
+
+      <mat-card-content class="table-card-content">
+        <table mat-table [dataSource]="latestStations" class="dashboard-table" *ngIf="latestStations.length > 0">
+          
+          <ng-container matColumnDef="district">
+            <th mat-header-cell *matHeaderCellDef>District</th>
+            <td mat-cell *matCellDef="let element">{{ getDistrictName(element.districtId) }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="stationName">
+            <th mat-header-cell *matHeaderCellDef>Station Name</th>
+            <td mat-cell *matCellDef="let element">{{ element.stationName }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="address">
+            <th mat-header-cell *matHeaderCellDef>Address</th>
+            <td mat-cell *matCellDef="let element" class="truncate-cell">{{ element.address }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="primaryOfficer">
+            <th mat-header-cell *matHeaderCellDef>Primary Officer</th>
+            <td mat-cell *matCellDef="let element">
+              <div class="officer-info">
+                <span class="officer-name">{{ element.primaryOfficerName }}</span>
+                <span class="officer-phone">{{ element.primaryOfficerPhone }}</span>
+              </div>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="stationColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: stationColumns;"></tr>
+        </table>
+
+        <app-empty-state *ngIf="latestStations.length === 0" 
+                         title="No Stations Registered" 
+                         description="Use Station Management or Excel Upload to register stations.">
+        </app-empty-state>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

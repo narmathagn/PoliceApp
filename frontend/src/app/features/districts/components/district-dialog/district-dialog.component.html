@@ -1,0 +1,17 @@
+<h2 mat-dialog-title class="dialog-title">{{ isEdit ? 'Edit District' : 'Add District' }}</h2>
+<mat-dialog-content class="dialog-content">
+  <form [formGroup]="districtForm" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>District Name</mat-label>
+      <mat-icon matPrefix>map</mat-icon>
+      <input matInput formControlName="districtName" placeholder="e.g. Tiruppattur" required autocomplete="off">
+      <mat-error *ngIf="districtForm.get('districtName')?.hasError('required')">District Name is required</mat-error>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end" class="dialog-actions">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button color="primary" [disabled]="districtForm.invalid" (click)="onSubmit()">
+    {{ isEdit ? 'Update' : 'Add' }}
+  </button>
+</mat-dialog-actions>

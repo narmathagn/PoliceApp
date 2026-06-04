@@ -1,0 +1,103 @@
+.auth-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f2537 0%, #0b3c5d 100%);
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.auth-card-container {
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-card {
+  padding: 32px 24px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  background-color: #ffffff;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 32px;
+  
+  .auth-logo {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: #d9b310;
+    margin-bottom: 12px;
+  }
+  
+  .auth-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0b3c5d;
+    margin: 0 0 6px 0;
+    letter-spacing: -0.5px;
+  }
+  
+  .auth-subtitle {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+    font-weight: 500;
+  }
+}
+
+.auth-content {
+  .full-width {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+  
+  .auth-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 24px;
+    
+    .forgot-password-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: #0b3c5d;
+      text-decoration: none;
+      
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+  
+  .submit-btn {
+    height: 48px;
+    border-radius: 24px;
+    background-color: #0b3c5d !important;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    &:hover:not(:disabled) {
+      background-color: #0d4a72 !important;
+      box-shadow: 0 4px 12px rgba(11, 60, 93, 0.3);
+    }
+    
+    &:disabled {
+      background-color: #cbd5e1 !important;
+      color: #94a3b8;
+    }
+  }
+  
+  .btn-spinner {
+    display: inline-block;
+    ::ng-deep circle {
+      stroke: #ffffff !important;
+    }
+  }
+}
