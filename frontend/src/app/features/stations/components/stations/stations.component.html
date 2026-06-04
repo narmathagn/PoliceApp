@@ -1,0 +1,115 @@
+<div class="stations-container">
+  <app-loading-overlay *ngIf="isLoading" message="Loading stations..."></app-loading-overlay>
+
+  <div class="page-header-actions">
+    <div class="header-details">
+      <h1 class="page-title">Station Management</h1>
+      <p class="page-subtitle">Create, edit, or delete police stations</p>
+    </div>
+    <button mat-raised-button color="primary" class="action-btn" (click)="openCreateDialog()">
+      <mat-icon>add</mat-icon>
+      <span>Create Station</span>
+    </button>
+  </div>
+
+  <mat-card class="content-card">
+    <!-- Filters Header -->
+    <div class="filter-header">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search Stations</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput (keyup)="applyTextFilter($event)" placeholder="Search by name, address, officer..." #input>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="filter-select">
+        <mat-label>Filter by District</mat-label>
+        <mat-select [(ngModel)]="selectedDistrictFilter" (selectionChange)="applyDistrictFilter()">
+          <mat-option value="">All Districts</mat-option>
+          <mat-option *ngFor="let dist of districts" [value]="dist._id">{{ dist.districtName }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <!-- Table container -->
+    <div class="table-container">
+      <table mat-table [dataSource]="dataSource" matSort class="full-width-table" *ngIf="dataSource.filteredData.length > 0">
+        
+        <!-- District Column -->
+        <ng-container matColumnDef="district">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>District</th>
+          <td mat-cell *matCellDef="let element">{{ getDistrictName(element.districtId) }}</td>
+        </ng-container>
+
+        <!-- Station Name Column -->
+        <ng-container matColumnDef="stationName">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Station Name</th>
+          <td mat-cell *matCellDef="let element" class="bold-text">{{ element.stationName }}</td>
+        </ng-container>
+
+        <!-- Address Column -->
+        <ng-container matColumnDef="address">
+          <th mat-header-cell *matHeaderCellDef>Address</th>
+          <td mat-cell *matCellDef="let element" class="address-cell">{{ element.address }}</td>
+        </ng-container>
+
+        <!-- Primary Officer Column -->
+        <ng-container matColumnDef="primaryOfficer">
+          <th mat-header-cell *matHeaderCellDef>Primary Officer</th>
+          <td mat-cell *matCellDef="let element">
+            <div class="officer-details">
+              <span class="officer-name">{{ element.primaryOfficerName }}</span>
+              <span class="officer-phone">
+                <mat-icon class="phone-icon">phone</mat-icon>
+                {{ element.primaryOfficerPhone }}
+              </span>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Secondary Officer Column -->
+        <ng-container matColumnDef="secondaryOfficer">
+          <th mat-header-cell *matHeaderCellDef>Secondary Officer</th>
+          <td mat-cell *matCellDef="let element">
+            <div class="officer-details" *ngIf="element.nightOfficerName; else emptyOfficer">
+              <span class="officer-name">{{ element.nightOfficerName }}</span>
+              <span class="officer-phone" *ngIf="element.nightOfficerPhone">
+                <mat-icon class="phone-icon">phone_android</mat-icon>
+                {{ element.nightOfficerPhone }}
+              </span>
+            </div>
+            <ng-template #emptyOfficer>
+              <span class="text-muted">-</span>
+            </ng-template>
+          </td>
+        </ng-container>
+
+        <!-- Actions Column -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef class="actions-header">Actions</th>
+          <td mat-cell *matCellDef="let element" class="actions-cell">
+            <button mat-icon-button color="primary" matTooltip="Edit Station" (click)="openEditDialog(element)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" matTooltip="Delete Station" (click)="deleteStation(element)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+
+      <app-empty-state *ngIf="!isLoading && dataSource.filteredData.length === 0" 
+                       title="No Stations Found" 
+                       description="We couldn't find any stations matching your search or filters.">
+      </app-empty-state>
+
+      <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]" 
+                     showFirstLastButtons 
+                     aria-label="Select page of stations"
+                     [class.hidden]="dataSource.filteredData.length === 0">
+      </mat-paginator>
+    </div>
+  </mat-card>
+</div>

@@ -1,0 +1,81 @@
+<h2 mat-dialog-title class="dialog-title">{{ isEdit ? 'Edit Station' : 'Create Station' }}</h2>
+<mat-dialog-content class="dialog-content">
+  <form [formGroup]="stationForm" class="dialog-form" (ngSubmit)="onSubmit()">
+    <!-- District Selection -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>District</mat-label>
+      <mat-select formControlName="districtId" required>
+        <mat-option *ngIf="isLoadingDistricts" disabled>Loading districts...</mat-option>
+        <mat-option *ngFor="let dist of districts" [value]="dist._id">{{ dist.districtName }}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="stationForm.get('districtId')?.hasError('required')">District is required</mat-error>
+    </mat-form-field>
+
+    <!-- Station Name -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Station Name</mat-label>
+      <mat-icon matPrefix>local_police</mat-icon>
+      <input matInput formControlName="stationName" placeholder="e.g. Peelamedu Police Station" required autocomplete="off">
+      <mat-error *ngIf="stationForm.get('stationName')?.hasError('required')">Station Name is required</mat-error>
+    </mat-form-field>
+
+    <!-- Address -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Address</mat-label>
+      <mat-icon matPrefix>place</mat-icon>
+      <textarea matInput formControlName="address" placeholder="Enter station full address" required rows="2"></textarea>
+      <mat-error *ngIf="stationForm.get('address')?.hasError('required')">Address is required</mat-error>
+    </mat-form-field>
+
+    <!-- Coordinates Row -->
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Latitude</mat-label>
+        <input matInput type="number" step="any" formControlName="latitude" placeholder="e.g. 11.0168">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Longitude</mat-label>
+        <input matInput type="number" step="any" formControlName="longitude" placeholder="e.g. 76.9558">
+      </mat-form-field>
+    </div>
+
+    <!-- Primary Officer Row -->
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Primary Officer Name</mat-label>
+        <mat-icon matPrefix>person</mat-icon>
+        <input matInput formControlName="primaryOfficerName" placeholder="Officer Name" required autocomplete="off">
+        <mat-error *ngIf="stationForm.get('primaryOfficerName')?.hasError('required')">Required</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Primary Officer Phone</mat-label>
+        <mat-icon matPrefix>phone</mat-icon>
+        <input matInput formControlName="primaryOfficerPhone" placeholder="Phone Number" required autocomplete="off">
+        <mat-error *ngIf="stationForm.get('primaryOfficerPhone')?.hasError('required')">Required</mat-error>
+      </mat-form-field>
+    </div>
+
+    <!-- Secondary Officer Row -->
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Secondary Officer Name</mat-label>
+        <mat-icon matPrefix>person_outline</mat-icon>
+        <input matInput formControlName="secondaryOfficerName" placeholder="Officer Name" autocomplete="off">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Secondary Officer Phone</mat-label>
+        <mat-icon matPrefix>phone_android</mat-icon>
+        <input matInput formControlName="secondaryOfficerPhone" placeholder="Phone Number" autocomplete="off">
+      </mat-form-field>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end" class="dialog-actions">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button color="primary" [disabled]="stationForm.invalid" (click)="onSubmit()">
+    {{ isEdit ? 'Save Changes' : 'Create' }}
+  </button>
+</mat-dialog-actions>

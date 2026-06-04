@@ -1,0 +1,81 @@
+<h2 mat-dialog-title class="dialog-title">
+  <mat-icon class="sos-icon">emergency</mat-icon>
+  SOS Alert Details
+</h2>
+
+<mat-dialog-content class="dialog-content">
+  <div class="status-bar" [class]="getStatusClass(sos.status)">
+    <mat-icon>info</mat-icon>
+    Status: <strong>{{ sos.status }}</strong>
+  </div>
+
+  <div class="detail-grid">
+    <div class="detail-item">
+      <mat-icon>person</mat-icon>
+      <div>
+        <span class="label">Name</span>
+        <span class="value">{{ sos.name }}</span>
+      </div>
+    </div>
+    <div class="detail-item">
+      <mat-icon>phone</mat-icon>
+      <div>
+        <span class="label">Phone</span>
+        <span class="value">{{ sos.phone }}</span>
+      </div>
+    </div>
+    <div class="detail-item full-width">
+      <mat-icon>message</mat-icon>
+      <div>
+        <span class="label">Message</span>
+        <span class="value">{{ sos.message }}</span>
+      </div>
+    </div>
+    <div class="detail-item">
+      <mat-icon>place</mat-icon>
+      <div>
+        <span class="label">Latitude</span>
+        <span class="value">{{ sos.latitude }}</span>
+      </div>
+    </div>
+    <div class="detail-item">
+      <mat-icon>explore</mat-icon>
+      <div>
+        <span class="label">Longitude</span>
+        <span class="value">{{ sos.longitude }}</span>
+      </div>
+    </div>
+    <div class="detail-item full-width">
+      <mat-icon>schedule</mat-icon>
+      <div>
+        <span class="label">Reported At</span>
+        <span class="value">{{ sos.createdAt | date:'medium' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map Link -->
+  <a [href]="getMapUrl()" target="_blank" mat-stroked-button color="primary" class="map-btn">
+    <mat-icon>map</mat-icon>
+    View on Google Maps
+  </a>
+
+  <!-- Status Update -->
+  <div class="status-update-section">
+    <h4 class="section-label">Update Status</h4>
+    <div class="status-buttons">
+      <button mat-stroked-button 
+              *ngFor="let s of statuses"
+              [class.active]="sos.status === s"
+              [class]="'status-btn ' + getStatusClass(s)"
+              (click)="updateStatus(s)"
+              [disabled]="isUpdating || sos.status === s">
+        {{ s }}
+      </button>
+    </div>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="dialogRef.close()">Close</button>
+</mat-dialog-actions>

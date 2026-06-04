@@ -1,0 +1,239 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-header {
+  background-color: #0b3c5d !important;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  z-index: 1001;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  height: 64px;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  margin-left: 8px;
+  
+  .logo-icon {
+    margin-right: 8px;
+    color: #d9b310;
+  }
+  
+  .app-title {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+}
+
+.header-search {
+  flex: 1;
+  max-width: 400px;
+  margin-left: 32px;
+  
+  .search-field {
+    width: 100%;
+    margin-bottom: -16px;
+    
+    ::ng-deep {
+      .mat-mdc-form-field-wrapper {
+        padding-bottom: 0;
+      }
+      .mat-mdc-text-field-wrapper {
+        background-color: rgba(255, 255, 255, 0.15) !important;
+        border-radius: 24px !important;
+        padding-left: 12px;
+        padding-right: 12px;
+        height: 38px !important;
+        
+        &:hover {
+          background-color: rgba(255, 255, 255, 0.25) !important;
+        }
+      }
+      
+      .mat-mdc-form-field-flex {
+        align-items: center !important;
+        height: 38px !important;
+      }
+      
+      .mat-mdc-form-field-infix {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        min-height: 38px !important;
+        display: flex;
+        align-items: center;
+      }
+      
+      .mat-mdc-input-element {
+        color: #ffffff !important;
+        caret-color: #ffffff !important;
+        font-size: 14px;
+        top: 0 !important;
+        
+        &::placeholder {
+          color: rgba(255, 255, 255, 0.7) !important;
+        }
+      }
+      
+      .mat-mdc-form-field-outline {
+        border-color: transparent !important;
+      }
+      .mdc-notched-outline {
+        border: none !important;
+      }
+    }
+  }
+  
+  .search-icon {
+    color: rgba(255, 255, 255, 0.7);
+    margin-right: 4px;
+  }
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.admin-profile {
+  .profile-btn {
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+    
+    mat-icon {
+      margin-right: 6px;
+    }
+    
+    .admin-name {
+      max-width: 120px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+}
+
+.app-sidenav-container {
+  flex: 1;
+  height: calc(100vh - 64px);
+}
+
+.app-sidebar {
+  width: 250px;
+  background-color: #0f2537;
+  color: #b0bec5;
+  border-right: none;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+  
+  .sidebar-nav-list {
+    padding-top: 16px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .nav-item {
+    color: #cbd5e1 !important;
+    margin: 4px 12px;
+    border-radius: 8px;
+    width: auto !important;
+    transition: all 0.2s ease;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    
+    mat-icon {
+      color: #94a3b8;
+      transition: color 0.2s ease;
+    }
+    
+    span {
+      font-size: 14px;
+      font-weight: 500;
+    }
+    
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.08) !important;
+      color: #ffffff !important;
+      
+      mat-icon {
+        color: #ffffff;
+      }
+    }
+    
+    &.active-link {
+      background-color: rgba(217, 179, 16, 0.15) !important;
+      color: #d9b310 !important;
+      border-left: 4px solid #d9b310;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+      
+      mat-icon {
+        color: #d9b310;
+      }
+    }
+  }
+  
+  .nav-divider {
+    margin: 16px 0;
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+  
+  .logout-btn {
+    margin-top: auto;
+    margin-bottom: 24px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    
+    &:hover {
+      background-color: rgba(244, 67, 54, 0.15) !important;
+      color: #ef4444 !important;
+      
+      mat-icon {
+        color: #ef4444;
+      }
+    }
+  }
+}
+
+.app-content {
+  background-color: #f8fafc;
+  overflow-y: auto;
+}
+
+.content-wrapper {
+  padding: 24px;
+  min-height: calc(100vh - 112px);
+  box-sizing: border-box;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .header-search {
+    display: none;
+  }
+  
+  .app-sidebar {
+    width: 200px;
+  }
+  
+  .content-wrapper {
+    padding: 16px;
+  }
+  
+  .app-title {
+    font-size: 15px !important;
+  }
+}

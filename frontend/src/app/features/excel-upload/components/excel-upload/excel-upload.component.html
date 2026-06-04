@@ -1,0 +1,153 @@
+<div class="upload-container">
+  <div class="page-header">
+    <h1 class="page-title">Excel Upload</h1>
+    <p class="page-subtitle">Bulk import police stations from an Excel spreadsheet</p>
+  </div>
+
+  <!-- Upload Zone -->
+  <mat-card class="upload-card">
+    <mat-card-content>
+      <!-- Drop Zone -->
+      <div class="drop-zone" 
+           [class.drag-over]="dragOver"
+           [class.has-file]="selectedFile"
+           (dragover)="onDragOver($event)"
+           (dragleave)="onDragLeave($event)"
+           (drop)="onDrop($event)"
+           (click)="!selectedFile && fileInput.click()">
+        
+        <ng-container *ngIf="!selectedFile && !isUploading">
+          <mat-icon class="upload-icon">cloud_upload</mat-icon>
+          <h3 class="drop-text">Drop your Excel file here</h3>
+          <p class="drop-subtext">or <span class="click-text">click to browse</span></p>
+          <p class="file-hint">Accepts <strong>.xlsx</strong> and <strong>.xls</strong> files</p>
+        </ng-container>
+
+        <ng-container *ngIf="selectedFile && !isUploading">
+          <mat-icon class="file-icon">table_view</mat-icon>
+          <h3 class="file-name">{{ selectedFile.name }}</h3>
+          <p class="file-size">{{ formatFileSize(selectedFile.size) }}</p>
+          <button mat-stroked-button color="warn" class="remove-file-btn" (click)="$event.stopPropagation(); removeFile()">
+            <mat-icon>close</mat-icon> Remove
+          </button>
+        </ng-container>
+
+        <ng-container *ngIf="isUploading">
+          <mat-icon class="upload-icon animating">upload</mat-icon>
+          <h3 class="drop-text">Uploading & Processing...</h3>
+          <p class="drop-subtext">Please wait while we process your file</p>
+        </ng-container>
+      </div>
+
+      <input #fileInput type="file" accept=".xlsx,.xls" style="display: none" (change)="onFileSelected($event)">
+
+      <!-- Upload Progress Bar -->
+      <div class="progress-section" *ngIf="isUploading">
+        <mat-progress-bar mode="determinate" [value]="uploadProgress" class="upload-progress"></mat-progress-bar>
+        <span class="progress-label">{{ uploadProgress }}%</span>
+      </div>
+
+      <!-- Upload Button -->
+      <div class="upload-action" *ngIf="selectedFile && !isUploading">
+        <button mat-raised-button color="primary" class="upload-btn" (click)="uploadFile()">
+          <mat-icon>upload_file</mat-icon>
+          Upload & Process
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Results Section -->
+  <div class="results-section" *ngIf="importResult">
+    <mat-card class="results-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon class="success-icon">check_circle</mat-icon>
+          Import Completed Successfully
+        </mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <!-- Summary Stats -->
+        <div class="summary-stats">
+          <div class="stat-item inserted">
+            <mat-icon>add_circle</mat-icon>
+            <div class="stat-content">
+              <span class="stat-value">{{ importResult.inserted }}</span>
+              <span class="stat-label">Inserted</span>
+            </div>
+          </div>
+          <div class="stat-item updated">
+            <mat-icon>update</mat-icon>
+            <div class="stat-content">
+              <span class="stat-value">{{ importResult.updated }}</span>
+              <span class="stat-label">Updated</span>
+            </div>
+          </div>
+          <div class="stat-item unchanged">
+            <mat-icon>check_circle</mat-icon>
+            <div class="stat-content">
+              <span class="stat-value">{{ importResult.unchanged }}</span>
+              <span class="stat-label">Unchanged</span>
+            </div>
+          </div>
+          <div class="stat-item districts">
+            <mat-icon>add_location</mat-icon>
+            <div class="stat-content">
+              <span class="stat-value">{{ importResult.districtsCreated }}</span>
+              <span class="stat-label">Districts Created</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Messages Table -->
+        <div class="messages-section" *ngIf="importResult.messages.length > 0">
+          <h3 class="messages-title">Processing Details</h3>
+          <div class="message-list">
+            <div class="message-item" *ngFor="let msg of importResult.messages" [class]="getMessageType(msg)">
+              <mat-icon class="msg-icon">{{ getMessageIcon(msg) }}</mat-icon>
+              <span class="msg-text">{{ msg }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Errors Section -->
+        <div class="errors-section" *ngIf="importResult.errors && importResult.errors.length > 0">
+          <h3 class="errors-title">Errors</h3>
+          <div class="message-item error" *ngFor="let err of importResult.errors">
+            <mat-icon class="msg-icon">error</mat-icon>
+            <span class="msg-text">{{ err }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Instructions Card -->
+  <mat-card class="instructions-card" *ngIf="!importResult">
+    <mat-card-header>
+      <mat-card-title>Excel Format Instructions</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p>Your Excel file should have the following columns in the first sheet:</p>
+      <table class="format-table">
+        <thead>
+          <tr>
+            <th>Column Name</th>
+            <th>Required</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>districtName</td><td><mat-icon class="req">check</mat-icon></td><td>Name of the district (auto-created if not exists)</td></tr>
+          <tr><td>stationName</td><td><mat-icon class="req">check</mat-icon></td><td>Name of the police station</td></tr>
+          <tr><td>address</td><td><mat-icon class="req">check</mat-icon></td><td>Full address of the station</td></tr>
+          <tr><td>primaryOfficerName</td><td><mat-icon class="req">check</mat-icon></td><td>Primary officer's full name</td></tr>
+          <tr><td>primaryOfficerPhone</td><td><mat-icon class="req">check</mat-icon></td><td>Primary officer's phone number</td></tr>
+          <tr><td>secondaryOfficerName</td><td></td><td>Secondary officer's name (optional)</td></tr>
+          <tr><td>secondaryOfficerPhone</td><td></td><td>Secondary officer's phone (optional)</td></tr>
+        </tbody>
+      </table>
+    </mat-card-content>
+  </mat-card>
+</div>

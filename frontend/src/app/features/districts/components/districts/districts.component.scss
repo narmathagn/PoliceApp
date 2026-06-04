@@ -1,0 +1,129 @@
+.districts-container {
+  position: relative;
+  min-height: calc(100vh - 120px);
+}
+
+.page-header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  
+  .page-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0b3c5d;
+    margin: 0 0 4px 0;
+  }
+  
+  .page-subtitle {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+  }
+  
+  .action-btn {
+    height: 40px;
+    border-radius: 20px;
+    background-color: #0b3c5d !important;
+    color: #ffffff;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    
+    mat-icon {
+      margin-right: 6px;
+    }
+  }
+}
+
+.content-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  padding: 16px 0 0 0;
+  overflow: hidden;
+}
+
+.filter-header {
+  padding: 8px 24px 0 24px;
+  
+  .search-field {
+    width: 100%;
+    max-width: 400px;
+  }
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.full-width-table {
+  width: 100%;
+  
+  th.mat-mdc-header-cell {
+    background-color: #f8fafc;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 16px 24px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  
+  td.mat-mdc-cell {
+    font-size: 14px;
+    padding: 16px 24px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+  }
+  
+  .bold-text {
+    font-weight: 550;
+    color: #0b3c5d;
+  }
+  
+  .actions-header {
+    text-align: right;
+  }
+  
+  .actions-cell {
+    text-align: right;
+    white-space: nowrap;
+    
+    button {
+      margin-left: 4px;
+    }
+  }
+  
+  .no-data-cell {
+    text-align: center;
+    padding: 32px;
+    color: #64748b;
+    font-style: italic;
+  }
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 576px) {
+  .page-header-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    
+    .action-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+  
+  .filter-header {
+    .search-field {
+      max-width: 100%;
+    }
+  }
+}
